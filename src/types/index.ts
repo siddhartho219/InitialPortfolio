@@ -45,4 +45,5 @@ export interface BlogPost {
   coverImage?: string;
   publishedDate?: string;
   tags?: string[];
+  status?: "draft" | "published";
 }

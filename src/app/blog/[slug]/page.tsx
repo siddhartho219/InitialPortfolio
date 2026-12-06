@@ -1,17 +1,8 @@
-"use client";
-
-import { useEffect, use, useState } from "react";
-
 import Link from "next/link";
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-} from "firebase/firestore";
 
-import { getClientDb } from "@/firebase";
-import type { BlogPost } from "@/types";
+import { getPublishedBlogPostBySlug } from "@/lib/getBlogs";
+
+export const revalidate = 300;
 
 function formatDate(value?: string) {
   if (!value) return "";
@@ -31,47 +22,13 @@ function renderParagraphs(content: string) {
     .filter(Boolean);
 }
 
-export default function BlogPostPage({
+export default async function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [configured, setConfigured] = useState(false);
-
-  useEffect(() => {
-    const db = getClientDb();
-    if (!db) {
-      setLoading(false);
-      setConfigured(false);
-      return;
-    }
-    setConfigured(true);
-
-    const q = query(collection(db, "blogs"), where("slug", "==", slug));
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const doc = snapshot.docs[0];
-        setPost(
-          doc ? ({ id: doc.id, ...(doc.data() as Omit<BlogPost, "id">) } as BlogPost) : null,
-        );
-        setLoading(false);
-      },
-      () => setLoading(false),
-    );
-
-    // Fallback: if Firestore never delivers (API disabled / blocked), stop
-    // loading so we land on the not-found fallback instead of hanging.
-    const timeout = window.setTimeout(() => setLoading(false), 5000);
-
-    return () => {
-      unsubscribe();
-      window.clearTimeout(timeout);
-    };
-  }, [slug]);
+  const { slug } = await params;
+  const { configured, post } = await getPublishedBlogPostBySlug(slug);
 
   const paragraphs = post ? renderParagraphs(post.content) : [];
 
@@ -190,9 +147,7 @@ export default function BlogPostPage({
             ← All posts
           </Link>
 
-          {!configured ? null : loading ? (
-            <p className="blog-post__status">Loading post…</p>
-          ) : post ? (
+          {!configured ? null : post ? (
             <>
               <p className="blog-post__meta">{formatDate(post.publishedDate)}</p>
               <h1 className="blog-post__title">{post.title}</h1>

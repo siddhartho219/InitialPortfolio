@@ -17,13 +17,15 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 
 import { getClientDb } from "@/firebase";
 
-type FieldType = "text" | "textarea" | "number" | "list" | "date";
+type FieldType = "text" | "textarea" | "number" | "list" | "date" | "select";
 
 type FieldConfig = {
   key: string;
   label: string;
   type?: FieldType;
   required?: boolean;
+  options?: readonly string[];
+  defaultValue?: string;
 };
 
 type CmsRecord = {
@@ -56,7 +58,7 @@ function formatValue(value: unknown) {
 
 function emptyForm(fields: FieldConfig[]) {
   return fields.reduce<Record<string, string>>((acc, field) => {
-    acc[field.key] = "";
+    acc[field.key] = field.defaultValue ?? "";
     return acc;
   }, {});
 }
@@ -127,7 +129,7 @@ export default function CollectionManager({
           ? value.join(", ")
           : value
             ? String(value)
-            : "";
+            : field.defaultValue ?? "";
         return acc;
       }, {}),
     );
@@ -139,7 +141,10 @@ export default function CollectionManager({
     setSaving(true);
 
     const payload = fields.reduce<Record<string, unknown>>((acc, field) => {
-      acc[field.key] = normalizeValue(form[field.key] ?? "", field.type);
+      acc[field.key] = normalizeValue(
+        form[field.key] ?? field.defaultValue ?? "",
+        field.type,
+      );
       return acc;
     }, {});
 
@@ -303,6 +308,24 @@ export default function CollectionManager({
                       required={field.required}
                       value={form[field.key] ?? ""}
                     />
+                  ) : field.type === "select" ? (
+                    <select
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+                      onChange={(event) =>
+                        setForm((current) => ({
+                          ...current,
+                          [field.key]: event.target.value,
+                        }))
+                      }
+                      required={field.required}
+                      value={form[field.key] ?? field.defaultValue ?? ""}
+                    >
+                      {(field.options ?? []).map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
                   ) : (
                     <input
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"

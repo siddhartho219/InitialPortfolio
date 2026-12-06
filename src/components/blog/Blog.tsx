@@ -6,17 +6,12 @@ import Link from "next/link";
 import BlogCard from "@/components/blog/BlogCard";
 import AnimateSection from "@/components/ui/AnimateSection";
 import Reveal from "@/components/ui/Reveal";
-import { useBlogPosts } from "@/hooks/useBlogPosts";
 import { drop } from "@/lib/motion";
+import type { BlogPost } from "@/types";
 
-export default function Blog() {
-  const { posts, loading, configured } = useBlogPosts(4);
-
-  // Firebase not configured (and not still loading): render nothing quietly.
-  // IMPORTANT: keep the section mounted while loading — the 3D camera
-  // choreography reads #blog from live DOM order on mount, so the section
-  // must exist from the first commit or the blog camera shot is skipped.
-  if (!configured && !loading) return null;
+export default function Blog({ posts }: { posts: BlogPost[] | null }) {
+  // Firebase not configured: render nothing quietly.
+  if (posts === null) return null;
 
   return (
     <>
@@ -194,9 +189,7 @@ export default function Blog() {
           </Link>
         </Reveal>
 
-        {loading ? (
-          <p className="blog__status">Loading posts…</p>
-        ) : posts.length === 0 ? (
+        {posts.length === 0 ? (
           <p className="blog__status">More posts coming soon.</p>
         ) : (
           <AnimateSection className="blog__grid" variant="drop">

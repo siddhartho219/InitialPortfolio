@@ -1,12 +1,12 @@
-"use client";
-
 import Link from "next/link";
 
 import BlogCard from "@/components/blog/BlogCard";
-import { useBlogPosts } from "@/hooks/useBlogPosts";
+import { getPublishedBlogPosts } from "@/lib/getBlogs";
 
-export default function BlogListingPage() {
-  const { posts, loading, configured } = useBlogPosts();
+export const revalidate = 300;
+
+export default async function BlogListingPage() {
+  const posts = await getPublishedBlogPosts();
 
   return (
     <>
@@ -77,9 +77,7 @@ export default function BlogListingPage() {
           <p className="blog-page__subtitle">All posts</p>
         </header>
 
-        {!configured ? null : loading ? (
-          <p className="blog-page__status">Loading posts…</p>
-        ) : posts.length === 0 ? (
+        {posts === null ? null : posts.length === 0 ? (
           <p className="blog-page__status">More posts coming soon.</p>
         ) : (
           <div className="blog-page__grid">
