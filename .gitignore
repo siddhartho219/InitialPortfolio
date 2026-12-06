@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local planning notes (never committed)
 PHASES.md
+
+.playwright-mcp/
+.claude/settings.local.json
