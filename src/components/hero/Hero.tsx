@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 
 import RoleSwitcher from "@/components/hero/RoleSwitcher";
+import { LINKEDIN } from "@/data/contact";
 
 const TICKER_TEXT =
   "⟩ Currently exploring: LLM Fine-tuning · RAG Systems · Embedded AI · Computer Vision · Neural Architecture Search · Robotics Control ·";
@@ -27,12 +28,15 @@ function HeroButton({
       : "hero-btn hero-btn--secondary bo";
 
   if (download || href.startsWith("http")) {
+    const external = href.startsWith("http");
     return (
       <a
         href={href}
         className={className}
         data-magnetic
         download={download || undefined}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
       >
         {children}
       </a>
@@ -342,8 +346,9 @@ export default function Hero() {
             <HeroButton href="#projects" variant="primary">
               View Projects
             </HeroButton>
-            <HeroButton href="/resume.pdf" variant="secondary" download>
-              Download Resume
+            {/* TODO(resume): restore /resume.pdf when the new resume exists */}
+            <HeroButton href={LINKEDIN} variant="secondary">
+              View LinkedIn
             </HeroButton>
           </div>
         </div>

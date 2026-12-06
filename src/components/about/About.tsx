@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import AnimateSection from "@/components/ui/AnimateSection";
+import { LINKEDIN } from "@/data/contact";
 import { fadeUp } from "@/lib/motion";
 
 
@@ -57,6 +58,20 @@ function AboutButton({
   if (download) {
     return (
       <a href={href} className={className} data-magnetic download>
+        {children}
+      </a>
+    );
+  }
+
+  if (href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        className={className}
+        data-magnetic
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {children}
       </a>
     );
@@ -382,8 +397,9 @@ export default function About() {
             </div>
 
             <div className="about__actions">
-              <AboutButton href="/resume.pdf" variant="primary" download>
-                View Resume
+              {/* TODO(resume): restore /resume.pdf when the new resume exists */}
+              <AboutButton href={LINKEDIN} variant="primary">
+                View LinkedIn
               </AboutButton>
               <AboutButton href="#contact" variant="outline">
                 Contact Me

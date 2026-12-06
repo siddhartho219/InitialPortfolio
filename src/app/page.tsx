@@ -7,8 +7,13 @@ import Experience from "@/components/experience/Experience";
 import Hero from "@/components/hero/Hero";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import Skills from "@/components/skills/Skills";
+import { getFallbackSkillCards, getSkillCards } from "@/lib/getSkills";
 
-export default function Page() {
+export default async function Page() {
+  const remoteCards = await getSkillCards();
+  const skillCards =
+    remoteCards && remoteCards.length > 0 ? remoteCards : getFallbackSkillCards();
+
   return (
     <Fragment>
       <Hero />
@@ -16,7 +21,7 @@ export default function Page() {
       <Experience />
       <ProjectGrid />
       <Blog />
-      <Skills />
+      <Skills cards={skillCards} />
       <Contact />
     </Fragment>
   );

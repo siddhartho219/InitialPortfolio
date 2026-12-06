@@ -17,6 +17,7 @@ export default function MusicPlayer() {
   useEffect(() => {
     const audio = new Audio();
     audio.loop = true;
+    audio.preload = "none";
     audio.volume = INITIAL_VOLUME;
     audioRef.current = audio;
 

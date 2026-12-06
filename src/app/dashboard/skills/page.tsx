@@ -1,4 +1,5 @@
 import CollectionManager from "@/components/cms/CollectionManager";
+import SeedSkillsButton from "@/components/cms/SeedSkillsButton";
 
 const fields = [
   { key: "name", label: "Name", required: true },
@@ -9,11 +10,14 @@ const fields = [
 
 export default function SkillsPage() {
   return (
-    <CollectionManager
-      collectionName="skills"
-      description="Manage skills, categories, proficiency levels, and display metadata."
-      fields={[...fields]}
-      title="Skills"
-    />
+    <>
+      <CollectionManager
+        collectionName="skills"
+        description="Manage skills, categories, proficiency levels, and display metadata."
+        fields={[...fields]}
+        title="Skills"
+      />
+      <SeedSkillsButton />
+    </>
   );
 }

@@ -6,40 +6,9 @@ import Reveal from "@/components/ui/Reveal";
 import { pop } from "@/lib/motion";
 import { motion } from "framer-motion";
 
-const SKILL_CARDS = [
-  {
-    icon: "⚛",
-    name: "Frontend",
-    skills: ["Next.js", "React", "Tailwind", "TypeScript"],
-  },
-  {
-    icon: "⚙",
-    name: "Backend",
-    skills: ["Django", "Flask", "MySQL", "REST APIs"],
-  },
-  {
-    icon: "🧠",
-    name: "AI/Research",
-    skills: ["Python", "LLM Workflows", "Prompt Eng."],
-  },
-  {
-    icon: "🔧",
-    name: "Embedded",
-    skills: ["Arduino", "C++", "Sensors", "Robotics"],
-  },
-  {
-    icon: "🛠",
-    name: "Tools",
-    skills: ["Git", "Vercel", "Firebase", "Linux"],
-  },
-  {
-    icon: "🎮",
-    name: "Game Dev / 3D",
-    skills: ["Unity", "Blender"],
-  },
-] as const;
+import type { SkillCard } from "@/lib/getSkills";
 
-export default function Skills() {
+export default function Skills({ cards }: { cards: SkillCard[] }) {
   return (
     <>
       <style>{`
@@ -131,7 +100,7 @@ export default function Skills() {
         </Reveal>
 
         <AnimateSection className="skills__grid" variant="pop">
-          {SKILL_CARDS.map((card) => (
+          {cards.map((card) => (
             <motion.article key={card.name} variants={pop} className="skills-card">
               <div className="skills-card__head">
                 <span className="skills-card__icon" aria-hidden="true">

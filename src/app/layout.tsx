@@ -3,7 +3,6 @@ import { Space_Grotesk, Geist } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
-import Terminal from "@/components/Terminal";
 import MusicPlayer from "@/components/MusicPlayer";
 import PortfolioShell from "@/components/layout/PortfolioShell";
 import StructuredData from "@/components/seo/StructuredData";
@@ -23,7 +22,7 @@ const geistSans = GeistSans;
 
 const title = "Siddartho Sarker Bipro — Software & AI Engineer";
 const description =
-  "CSE student, software & AI engineer. Full-stack, AI research, robotics. Dhaka, Bangladesh.";
+  "Software engineer building full-stack products and AI agent tools. Dhaka, Bangladesh.";
 
 export const metadata: Metadata = {
   title,
@@ -34,20 +33,12 @@ export const metadata: Metadata = {
     description,
     url: "https://siddartho.vercel.app",
     siteName: "Siddartho Sarker Bipro",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og-image.png"],
   },
 };
 
@@ -72,7 +63,6 @@ export default function RootLayout({
           <SiteChrome>{children}</SiteChrome>
         </PortfolioShell>
         <MusicPlayer />
-        <Terminal />
       </body>
     </html>
   );

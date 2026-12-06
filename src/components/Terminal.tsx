@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 
-import { EMAIL, GITHUB } from '@/data/contact';
+import { EMAIL, GITHUB, LINKEDIN } from '@/data/contact';
 import { skills as SKILLS_DATA } from '@/data/skills';
 import { projects as PROJECTS_DATA } from '@/data/projects';
 
@@ -29,7 +29,7 @@ const PORTFOLIO = {
   location: 'Dhaka, Bangladesh',
   email: EMAIL,
   github: GITHUB,
-  linkedin: 'https://linkedin.com/in/siddhartho-sarker-b5452822a',
+  linkedin: LINKEDIN,
   twitter: 'https://x.com/siddartho11',
   status: 'open_to_opportunities=true',
   building: 'RAG pipeline + LLM fine-tuning experiments',
@@ -65,7 +65,8 @@ function processCommand(raw: string): string[] {
 
   if (cmd === 'whoami') return [PORTFOLIO.name, PORTFOLIO.title, `📍 ${PORTFOLIO.location}`];
   if (cmd === 'pwd') return ['/home/siddartho/portfolio'];
-  if (cmd === 'ls') return ['about.txt    skills.txt    experience.txt    contact.txt', 'projects/    blog/         resume.pdf'];
+  // TODO(resume): restore /resume.pdf when the new resume exists
+  if (cmd === 'ls') return ['about.txt    skills.txt    experience.txt    contact.txt', 'projects/    blog/'];
 
   if (cmd === 'ls projects/') return [
     'Projects:',
@@ -143,8 +144,10 @@ function processCommand(raw: string): string[] {
   if (parts[0] === 'open') {
     const urls: Record<string, string> = {
       github: PORTFOLIO.github, linkedin: PORTFOLIO.linkedin,
-      twitter: PORTFOLIO.twitter, resume: '/resume.pdf',
+      twitter: PORTFOLIO.twitter,
     };
+    // TODO(resume): restore /resume.pdf when the new resume exists
+    if (parts[1] === 'resume') { window.open(LINKEDIN, '_blank', 'noopener,noreferrer'); return ['No resume yet. Opening LinkedIn...']; }
     if (urls[parts[1]]) { window.open(urls[parts[1]], '_blank'); return [`Opening ${parts[1]}...`]; }
     return [`open: unknown "${parts[1]}"`, 'Available: github, linkedin, twitter, resume'];
   }
