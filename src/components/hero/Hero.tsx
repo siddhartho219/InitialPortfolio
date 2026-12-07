@@ -113,6 +113,7 @@ export default function Hero() {
           text-align: center;
         }
         .hero__inner {
+          width: 100%;
           max-width: 720px;
           display: flex;
           flex-direction: column;
@@ -139,7 +140,7 @@ export default function Hero() {
         .hero__name {
           font-family: var(--fd);
           font-weight: 800;
-          font-size: var(--fs-display);
+          font-size: min(var(--fs-display), 10.5vw);
           line-height: var(--lh-display);
           letter-spacing: var(--ls-display);
           color: var(--text);

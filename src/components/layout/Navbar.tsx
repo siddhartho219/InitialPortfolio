@@ -90,7 +90,7 @@ export default function Navbar() {
           gap: 2rem;
           flex: 1;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .navbar__links {
             display: flex;
           }
@@ -124,7 +124,7 @@ export default function Navbar() {
           color: var(--text);
           flex-shrink: 0;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .navbar__toggle {
             display: none;
           }
@@ -211,7 +211,7 @@ export default function Navbar() {
           color: var(--green);
           flex-shrink: 0;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .navbar__badge {
             display: flex;
           }
