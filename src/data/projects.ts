@@ -17,6 +17,7 @@ export const projects: Project[] = [
     image: "/images/projects/latium.svg",
     featured: true,
     demo: "https://latium.cloud/",
+    demoLabel: "Website",
     status: "Live · v0.1.0 on Windows",
     category: "Tools",
     role: "Software Engineer (L1), responsible for the desktop app",

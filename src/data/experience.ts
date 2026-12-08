@@ -7,6 +7,36 @@ export type TimelineItem = {
   hidden?: boolean;
 };
 
+export type WorkRole = {
+  period: string;
+  role: string;
+  description: string;
+  /** Optional inline link: `text` must occur in `description`. */
+  link?: { text: string; href: string };
+  active?: boolean;
+};
+
+export const WORK: { org: string; roles: WorkRole[] } = {
+  org: "Ogro Projukti",
+  // Newest first.
+  roles: [
+    {
+      period: "2026 – present",
+      role: "Software Engineer (L1)",
+      description:
+        "Responsible for the Latium desktop app. Integrated external AI coding agents into it, and built and published its v0.1.0 Windows release: local build from a pinned commit, checksums, and tests on two clean machines.",
+      link: { text: "Latium", href: "https://latium.cloud/" },
+      active: true,
+    },
+    {
+      period: "2026",
+      role: "Software Engineering Intern",
+      description:
+        "Joined the early team; learned production software architecture and full-stack development while shipping to team deadlines.",
+    },
+  ],
+};
+
 export const EDUCATION: TimelineItem[] = [
   {
     period: "2022 → PRESENT",

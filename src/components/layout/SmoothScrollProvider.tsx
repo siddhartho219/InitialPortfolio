@@ -76,6 +76,15 @@ export default function SmoothScrollProvider({
       // Never hijack modified or middle-clicks (open-in-new-tab etc.).
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      // A link to "/" while already on "/" (the navbar logo) scrolls
+      // smoothly back to the top instead of re-navigating.
+      const homeLink = (event.target as Element | null)?.closest?.('a[href="/"]');
+      if (homeLink && window.location.pathname === "/") {
+        event.preventDefault();
+        lenis.scrollTo(0);
+        history.pushState(null, "", "/");
+        return;
+      }
       const anchor = (event.target as Element | null)?.closest?.(
         'a[href^="#"]',
       );

@@ -235,6 +235,32 @@ body {
     background 0.25s ease,
     box-shadow 0.25s ease;
 }
+/* Whole-card link: the title link's ::after stretches over the card, so a
+   click anywhere opens the project page. The card's own buttons (GitHub,
+   Demo, ...) sit above it and keep their own targets. One link per card,
+   so Tab reaches each card once; the focus ring is drawn on the card. */
+.pc {
+  position: relative;
+}
+.pc__card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.pc__card-link:focus-visible {
+  outline: none;
+}
+.pc__card-link:focus-visible::after {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+.pc__links a {
+  position: relative;
+  z-index: 2;
+}
 .pc:hover {
   transform: translateY(-4px) scale(1.015);
   border-color: var(--border-h);

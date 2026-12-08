@@ -24,9 +24,27 @@ export async function generateMetadata({
 
   if (!project) return {};
 
+  const description = project.outcome ?? project.description;
+  const shareTitle = `${project.title} — Siddartho Sarker Bipro`;
+
+  // openGraph/twitter replace the root layout's objects (shallow merge), so
+  // the layout's other fields are repeated here. Images come from the
+  // opengraph-image / twitter-image files next to this page.
   return {
     title: project.title,
-    description: project.outcome ?? project.description,
+    description,
+    openGraph: {
+      title: shareTitle,
+      description,
+      url: `/projects/${project.slug}`,
+      siteName: "Siddartho Sarker Bipro",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle,
+      description,
+    },
   };
 }
 
@@ -394,7 +412,7 @@ export default async function ProjectPage({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Live demo
+                  {project.demoLabel ?? "Live demo"}
                 </a>
               ) : null}
               {project.video ? (

@@ -9,6 +9,8 @@ export interface Project {
   featured: boolean;
   github?: string;
   demo?: string;
+  /** Label for the `demo` link. Defaults: "Demo" on cards, "Live demo" on the project page. */
+  demoLabel?: string;
   video?: string;
   status?: string;
   category: string;

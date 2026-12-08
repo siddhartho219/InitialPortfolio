@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { MouseEvent } from "react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -48,6 +49,19 @@ export default function Navbar() {
 
     return subscribeScroll(updateActive);
   }, [navItems]);
+
+  // Logo → "/" from every page. On "/" itself it scrolls back to the top:
+  // SmoothScrollProvider handles that with Lenis (and marks the event
+  // defaultPrevented); without Lenis (reduced motion) it jumps natively.
+  const onLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    if (!isHome || event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
+    history.pushState(null, "", "/");
+  };
 
   return (
     <>
@@ -229,7 +243,7 @@ export default function Navbar() {
       `}</style>
 
       <header className="navbar">
-        <Link href="#home" className="navbar__logo">
+        <Link href="/" className="navbar__logo" onClick={onLogoClick}>
           Siddartho<span className="navbar__logo-dot">.</span>
         </Link>
 
@@ -240,7 +254,9 @@ export default function Navbar() {
           {navItems.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              // On "/" keep the in-page hash (smooth-scrolled by
+              // SmoothScrollProvider); elsewhere go to the home-page section.
+              href={isHome ? item.href : `/${item.href}`}
               className="navbar__link"
               data-active={
                 isHome && activeHref === item.href ? "true" : "false"

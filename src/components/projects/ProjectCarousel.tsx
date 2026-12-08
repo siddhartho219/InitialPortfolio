@@ -57,6 +57,10 @@ const MOBILE_VISIBLE_RATIO = 0.21;
 // center card (whose height is measured) never clips against the stage's
 // overflow:hidden even if a neighbor's content differs slightly.
 const CARD_BOTTOM_BUFFER = 44;
+// A click whose pointer travelled further than this between press and
+// release was a drag, not a click. Framer starts a drag after only ~3px,
+// so a click with slight hand jitter used to be swallowed as a drag.
+const CLICK_TOLERANCE = 8;
 
 /** Signed wrap-around distance from the center index, in [-n/2, n/2]. */
 function wrapDelta(i: number, index: number, n: number): number {
@@ -141,7 +145,7 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
-  const draggedRef = useRef(false);
+  const pressRef = useRef<{ x: number; y: number } | null>(null);
 
   /* Measure stage width → card width. Narrower stages get smaller cards
      and (via `offset`) a much smaller neighbor exposure: thin peek on
@@ -245,30 +249,39 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
     setPaused(false);
   };
 
-  /* Suppress the click that follows a real drag so it doesn't trigger the
-     card's internal detail-page link. This lives on the STAGE (capture
-     phase) rather than on the center card: when a drag commits, the dragged
-     card instantly becomes a neighbor and loses any center-only handler
-     before the trailing click event dispatches, so only a stage-level
-     capture reliably intercepts it. The flag is set in onDragStart (which
-     fires on the first move past framer's threshold) rather than onDragEnd
-     — the click event is dispatched by the browser BEFORE framer's
-     onDragEnd callback runs (~20ms later), so any flag set there is too
-     late. preventDefault stops native anchor navigation; the extra
-     stopImmediatePropagation keeps the event from ever reaching the link's
+  /* Suppress the click that follows a real drag so it doesn't open the
+     card's project page. This lives on the STAGE (capture phase) rather
+     than on the center card: when a drag commits, the dragged card
+     instantly becomes a neighbor before the trailing click dispatches, so
+     only a stage-level capture reliably intercepts it. The decision uses
+     how far the pointer travelled since it was pressed (works for mouse,
+     pen and touch) instead of framer's onDragStart, which fires after ~3px
+     and so also swallowed ordinary clicks with a little jitter.
+     preventDefault stops native anchor navigation; the extra
+     stopImmediatePropagation keeps the event from reaching the link's
      Next.js onClick. */
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
+    const onStagePointerDown = (e: PointerEvent) => {
+      pressRef.current = { x: e.clientX, y: e.clientY };
+    };
     const onStageClickCapture = (e: MouseEvent) => {
-      if (draggedRef.current) {
+      const press = pressRef.current;
+      pressRef.current = null;
+      // Keyboard-activated clicks have no press: never suppress those.
+      if (!press || e.detail === 0) return;
+      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > CLICK_TOLERANCE) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        draggedRef.current = false;
       }
     };
+    el.addEventListener("pointerdown", onStagePointerDown, true);
     el.addEventListener("click", onStageClickCapture, true);
-    return () => el.removeEventListener("click", onStageClickCapture, true);
+    return () => {
+      el.removeEventListener("pointerdown", onStagePointerDown, true);
+      el.removeEventListener("click", onStageClickCapture, true);
+    };
   }, []);
 
   const transition = reduced ? REDUCED_TRANSITION : NORMAL_TRANSITION;
@@ -318,22 +331,10 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                     ? () => {
                         setPaused(true);
                         setDragging(true);
-                        // Mark the gesture as a drag the moment it starts
-                        // (first move past framer's threshold) — see the
-                        // stage click-capture note above for why this must
-                        // not wait for onDragEnd.
-                        draggedRef.current = true;
                       }
                     : undefined
                 }
                 onDragEnd={isCenter && !reduced ? onDragEnd : undefined}
-                onMouseDownCapture={
-                  isCenter
-                    ? () => {
-                        draggedRef.current = false;
-                      }
-                    : undefined
-                }
                 onClick={!isCenter ? () => jump(delta) : undefined}
               >
                 {/* Side cards: inert + aria-hidden so only the center card

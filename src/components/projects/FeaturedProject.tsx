@@ -30,7 +30,10 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
         ) : null}
 
         <h3 className="pc__title pc__title--featured">
-          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+          {/* Stretched link: its ::after covers the whole card (globals.css). */}
+          <Link href={`/projects/${project.slug}`} className="pc__card-link">
+            {project.title}
+          </Link>
         </h3>
 
         <p className="pc__desc">{project.description}</p>
@@ -71,7 +74,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
               rel="noreferrer"
               className="pc__link-btn"
             >
-              Demo ↗
+              {project.demoLabel ?? "Demo"} ↗
             </a>
           ) : null}
         </div>

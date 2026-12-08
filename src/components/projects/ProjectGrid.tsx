@@ -104,8 +104,9 @@ export default function ProjectGrid() {
         .carousel__card--center {
           user-select: none;
         }
+        /* The centre card is a link (click opens it) and can be dragged. */
         .carousel__card--center .pc {
-          cursor: grab;
+          cursor: pointer;
         }
         .carousel__card--center.carousel__card--dragging .pc {
           cursor: grabbing;

@@ -25,7 +25,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         {project.impact ? <p className="pc__eyebrow">{project.impact}</p> : null}
 
         <h3 className="pc__title">
-          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+          {/* Stretched link: its ::after covers the whole card (globals.css). */}
+          <Link href={`/projects/${project.slug}`} className="pc__card-link">
+            {project.title}
+          </Link>
         </h3>
 
         <p className="pc__desc">{project.description}</p>
@@ -67,7 +70,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 rel="noreferrer"
                 className="pc__link-btn"
               >
-                Demo ↗
+                {project.demoLabel ?? "Demo"} ↗
               </a>
             ) : null}
           </div>
