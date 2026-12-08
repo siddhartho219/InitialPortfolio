@@ -9,7 +9,7 @@ import RoleSwitcher from "@/components/hero/RoleSwitcher";
 import { LINKEDIN } from "@/data/contact";
 
 const TICKER_TEXT =
-  "⟩ Currently exploring: LLM Fine-tuning · RAG Systems · Embedded AI · Computer Vision · Neural Architecture Search · Robotics Control ·";
+  "⟩ Now: Latium desktop releases · AI agent integration · Next.js · n8n automation · Windows build tooling ·";
 
 function HeroButton({
   href,
@@ -291,7 +291,7 @@ export default function Hero() {
             className={`hero__tag hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
             style={{ animationDelay: "0.3s" }}
           >
-            // software engineer &amp; ai researcher · dhaka, bangladesh
+            {"//"} SOFTWARE ENGINEER · DHAKA, BANGLADESH
           </p>
 
           <h1
@@ -314,16 +314,17 @@ export default function Hero() {
             style={{ animationDelay: "1s" }}
           >
             <span className="hero__status-dot" aria-hidden="true" />
-            <span>Open to internships &amp; collaborations</span>
+            <span>Final-year CSE student at UIU</span>
           </div>
 
           <p
             className={`hero__bio hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
             style={{ animationDelay: "0.9s" }}
           >
-            I build intelligent systems at the intersection of software engineering
-            and AI research. From embedded robotics to full-stack platforms — I
-            ship things that work.
+            I&apos;m a software engineer who builds desktop apps, full-stack web
+            apps and tools for AI coding agents. At Ogro Projukti I&apos;m
+            responsible for the Latium desktop app and its Windows releases.
+            I&apos;m in my final year of CSE at UIU.
           </p>
 
           <div

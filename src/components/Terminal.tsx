@@ -25,16 +25,16 @@ const projects = PROJECTS_DATA.reduce((acc, p) => {
 
 const PORTFOLIO = {
   name: 'Siddartho Sarker Bipro',
-  title: 'Software Engineer & AI Researcher',
+  title: 'Software Engineer',
   location: 'Dhaka, Bangladesh',
   email: EMAIL,
   github: GITHUB,
   linkedin: LINKEDIN,
   twitter: 'https://x.com/siddartho11',
   status: 'open_to_opportunities=true',
-  building: 'RAG pipeline + LLM fine-tuning experiments',
-  reading: 'RLHF papers · Attention Is All You Need',
-  goal: 'Ship 2 open-source AI tools in 2026',
+  building: 'Latium desktop app at Ogro Projukti',
+  studying: 'final-year design project (FYDP), CSE at UIU',
+  learning: 'n8n workflow automation',
   skills,
   projects,
 };
@@ -86,8 +86,8 @@ function processCommand(raw: string): string[] {
     '  engineering and AI research.',
     '',
     `Building : ${PORTFOLIO.building}`,
-    `Reading  : ${PORTFOLIO.reading}`,
-    `Goal     : ${PORTFOLIO.goal}`,
+    `Studying : ${PORTFOLIO.studying}`,
+    `Learning : ${PORTFOLIO.learning}`,
     '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
   ];
 

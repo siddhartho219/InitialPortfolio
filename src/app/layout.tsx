@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 
 const geistSans = GeistSans;
 
-const title = "Siddartho Sarker Bipro — Software & AI Engineer";
+const title = "Siddartho Sarker Bipro — Software Engineer";
 const description =
   "Software engineer building full-stack products and AI agent tools. Dhaka, Bangladesh.";
 

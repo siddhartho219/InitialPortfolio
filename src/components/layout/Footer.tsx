@@ -14,23 +14,32 @@ export default function Footer() {
           margin: 0;
           line-height: 1.6;
         }
-        .site-footer__line--sub {
-          margin-top: 0.35rem;
-          opacity: 0.35;
-          font-size: var(--fs-caption);
-        }
         .site-footer__name {
           color: color-mix(in srgb, var(--accent) 55%, transparent);
+        }
+        .site-footer__link {
+          color: inherit;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+          transition: color 0.2s ease;
+        }
+        .site-footer__link:hover {
+          color: var(--accent);
         }
       `}</style>
 
       <footer className="site-footer">
         <p className="site-footer__line">
-          Designed &amp; built by{" "}
-          <span className="site-footer__name">Siddartho Sarker Bipro</span> · 2026
-        </p>
-        <p className="site-footer__line site-footer__line--sub">
-          Designed in Figma · Built in Cursor · Debugged at 2am ☕
+          © 2026 <span className="site-footer__name">Siddartho Sarker Bipro</span> ·{" "}
+          <a
+            href="https://github.com/siddhartho219/InitialPortfolio"
+            className="site-footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source on GitHub
+          </a>
         </p>
       </footer>
     </>

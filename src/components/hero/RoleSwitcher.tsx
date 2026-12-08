@@ -6,10 +6,9 @@ import { useReducedMotion } from "framer-motion";
 
 const ROLES = [
   "Software Engineer",
-  "AI Research Engineer",
+  "Desktop App Developer",
   "Full Stack Developer",
-  "Robotics Builder",
-  "Systems Architect",
+  "AI Agent Tooling",
 ] as const;
 
 const PAUSE_MS = 2200;

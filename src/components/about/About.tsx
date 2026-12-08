@@ -8,13 +8,15 @@ import Link from "next/link";
 
 import AnimateSection from "@/components/ui/AnimateSection";
 import { LINKEDIN } from "@/data/contact";
+import { projects } from "@/data/projects";
 import { fadeUp } from "@/lib/motion";
 
 
 const STATS = [
-  { value: "6", label: "PROJECTS SHIPPED" },
-  { value: "1", label: "PAPER IN PROGRESS" },
-  { value: "2", label: "HACKATHONS" },
+  { value: String(projects.length), label: "projects" },
+  { value: "1", label: "paper in review" },
+  { value: "2", label: "hackathons" },
+  { value: "2", label: "national expos" },
 ] as const;
 
 const NOW_ROWS = [
@@ -22,14 +24,14 @@ const NOW_ROWS = [
   {
     icon: "🔨",
     label: "building",
-    value: "RAG pipeline + LLM fine-tuning experiments",
+    value: "Latium desktop app at Ogro Projukti",
   },
   {
     icon: "📚",
-    label: "reading",
-    value: "RLHF papers · Attention Is All You Need",
+    label: "studying",
+    value: "final-year design project (FYDP), CSE at UIU",
   },
-  { icon: "🎯", label: "goal 2026", value: "Ship 2 open-source AI tools" },
+  { icon: "🌱", label: "learning", value: "n8n workflow automation" },
   {
     icon: "⚡",
     label: "uptime",
@@ -97,8 +99,8 @@ function ProfilePhoto() {
           </div>
         ) : (
           <Image
-            src="/images/profile.jpg"
-            alt="Siddartho Sarker Bipro"
+            src="/images/portrait.png"
+            alt="Illustrated portrait of Siddartho"
             fill
             className="about__photo-img"
             sizes="260px"
@@ -179,7 +181,7 @@ export default function About() {
         }
         .about__stats {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 0.5rem;
         }
         .about__stat {
@@ -204,6 +206,7 @@ export default function About() {
           font-size: var(--fs-micro);
           color: var(--text-m);
           letter-spacing: var(--ls-label);
+          text-transform: uppercase;
         }
         .about__heading {
           font-family: var(--fb);

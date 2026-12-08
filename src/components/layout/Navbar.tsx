@@ -249,7 +249,7 @@ export default function Navbar() {
 
         <div className="navbar__badge" aria-label="Availability status">
           <span className="navbar__badge-dot" aria-hidden="true" />
-          <span>Available for work</span>
+          <span>Open to collaborations</span>
         </div>
 
         <button

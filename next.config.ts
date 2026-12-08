@@ -7,6 +7,10 @@ function firebaseEnv(name: string) {
 }
 
 const nextConfig: NextConfig = {
+  // Lint runs separately via `npm run lint`.
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   env: {
     REACT_APP_FIREBASE_API_KEY: firebaseEnv("API_KEY"),
     REACT_APP_FIREBASE_AUTH_DOMAIN: firebaseEnv("AUTH_DOMAIN"),

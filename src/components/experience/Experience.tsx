@@ -12,6 +12,7 @@ type TimelineItem = {
   place: string;
   description: string;
   active?: boolean;
+  hidden?: boolean;
 };
 
 const EDUCATION: TimelineItem[] = [
@@ -19,7 +20,7 @@ const EDUCATION: TimelineItem[] = [
     period: "2022 → PRESENT",
     role: "B.Sc. Computer Science & Engineering",
     place: "United International University · Dhaka BD",
-    description: "Algorithms, AI, embedded systems. Focus on ML and robotics research.",
+    description: "Final-year design project (FYDP) in progress.",
     active: true,
   },
   {
@@ -37,6 +38,25 @@ const EDUCATION: TimelineItem[] = [
 ];
 
 const HIGHLIGHTS: TimelineItem[] = [
+  {
+    period: "Dec 2026",
+    role: "Tech Transfer Day 2026",
+    place: "[TBC after the event]",
+    description: "[TBC]",
+    hidden: true,
+  },
+  {
+    period: "Nov 2026",
+    role: "Bangladesh AI Business Summit 2026",
+    place: "BCFCC, Dhaka",
+    description: "Ogro Projukti's own stall, sponsored by UIU",
+  },
+  {
+    period: "Sep 2026",
+    role: "Bangladesh Innovation Fair 2026",
+    place: "Novo Theatre, Dhaka",
+    description: "Joint UIU stall of four projects, including Ogro Projukti",
+  },
   {
     period: "2026",
     role: "12-Hour Online Hackathon",
@@ -77,7 +97,7 @@ function TimelineColumn({
     <motion.div className="experience__column" variants={fadeUp}>
       <h3 className="experience__column-title">{title}</h3>
       <ul className="experience__timeline">
-        {items.map((item) => (
+        {items.filter((item) => !item.hidden).map((item) => (
           <li
             key={`${item.period}-${item.role}`}
             className={`experience__item${item.active ? " experience__item--active" : ""}`}
