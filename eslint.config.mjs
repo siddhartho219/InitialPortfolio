@@ -11,7 +11,7 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   {
-    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", ".playwright-mcp/**"],
+    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", ".playwright-mcp/**" , ".agents/**", "src/app/preview/**"],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
