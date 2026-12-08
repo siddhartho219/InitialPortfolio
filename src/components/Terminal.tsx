@@ -5,6 +5,37 @@ import { useState, useRef, useEffect } from 'react';
 import { EMAIL, GITHUB, LINKEDIN } from '@/data/contact';
 import { skills as SKILLS_DATA } from '@/data/skills';
 import { projects as PROJECTS_DATA } from '@/data/projects';
+import { EDUCATION, HIGHLIGHTS, type TimelineItem } from '@/data/experience';
+
+const BOX_WIDTH = 51; // width of the ━━━ box rules
+const BIO =
+  "I'm a software engineer at Ogro Projukti and a final-year CSE student at UIU. Most of my work is on the Latium desktop app: building features, integrating AI coding agents, and shipping its Windows releases.";
+
+/** Word-wraps text into lines of at most `width` characters, each prefixed by `indent`. */
+function wrap(text: string, indent: string, width = BOX_WIDTH) {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    if (line && (indent + line + ' ' + word).length > width) {
+      lines.push(indent + line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(indent + line);
+  return lines;
+}
+
+/** Timeline entries as `  <period>  <role>` / `<place>` pairs, hidden entries skipped. */
+function timelineLines(items: TimelineItem[]) {
+  const visible = items.filter((item) => !item.hidden);
+  const col = Math.max(...visible.map((item) => item.period.length));
+  return visible.flatMap((item) => [
+    `  ${item.period.padEnd(col)}  ${item.role}`,
+    `  ${''.padEnd(col)}  ${item.place}`,
+  ]);
+}
 
 const skills = SKILLS_DATA.reduce((acc, s) => {
   acc[s.category] = acc[s.category] || [];
@@ -82,8 +113,7 @@ function processCommand(raw: string): string[] {
     `Role     : ${PORTFOLIO.title}`,
     `Location : ${PORTFOLIO.location}`,
     '', 'Bio:',
-    '  Building systems at the intersection of software',
-    '  engineering and AI research.',
+    ...wrap(BIO, '  '),
     '',
     `Building : ${PORTFOLIO.building}`,
     `Studying : ${PORTFOLIO.studying}`,
@@ -102,14 +132,9 @@ function processCommand(raw: string): string[] {
   if (cmd === 'cat experience.txt') return [
     '━━━ experience.txt ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
     'EDUCATION',
-    '  2022→NOW  B.Sc. Computer Science & Engineering',
-    '             University · Dhaka, BD',
-    '  2019→2021 Higher Secondary Certificate',
-    '             College · Science Division',
+    ...timelineLines(EDUCATION),
     '', 'HIGHLIGHTS',
-    '  2024  Restaurant Delivery Robot — Arduino, sensors',
-    '  2023  AI Research Reviewer — LLM, prompt eng.',
-    '  2023  Full Stack Web Dev — Django, React, Vercel',
+    ...timelineLines(HIGHLIGHTS),
     '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
   ];
 

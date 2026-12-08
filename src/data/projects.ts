@@ -33,14 +33,14 @@ export const projects: Project[] = [
     slug: "green-computing-research",
     title: "Green Computing Research",
     description:
-      "A research paper on reducing the environmental cost of running large language models — submitted for conference review, now being extended into a full paper for journal submission.",
-    impact: "→ 1 paper, submission-ready for ICCIT",
+      "A research paper on reducing the environmental cost of running large language models, now being extended into a full paper for journal submission.",
+    impact: "→ Full paper in progress for journal submission",
     longDescription:
-      "Co-authored a research paper on green computing, focused on reducing the energy and compute footprint of running large language models. Submitted a short version for blind-review to ICCIT, and currently extending the work into a full paper targeting journal publication.",
+      "Co-authored a research paper on green computing, focused on reducing the energy and compute footprint of running large language models. We are now extending the work into a full paper for journal submission.",
     tech: ["Research", "Academic Writing", "Green Computing"],
     image: "/images/projects/green-computing-research.svg",
     featured: false,
-    status: "Conference Review → Journal (In Progress)",
+    status: "Journal paper in progress",
     category: "Research",
   },
   {

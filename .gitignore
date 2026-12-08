@@ -45,3 +45,5 @@ PHASES.md
 
 .playwright-mcp/
 .claude/settings.local.json
+
+src/app/preview/

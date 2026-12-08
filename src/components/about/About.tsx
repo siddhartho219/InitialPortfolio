@@ -14,7 +14,7 @@ import { fadeUp } from "@/lib/motion";
 
 const STATS = [
   { value: String(projects.length), label: "projects" },
-  { value: "1", label: "paper in review" },
+  { value: "1", label: "public release" },
   { value: "2", label: "hackathons" },
   { value: "2", label: "national expos" },
 ] as const;
@@ -100,8 +100,9 @@ function ProfilePhoto() {
         ) : (
           <Image
             src="/images/portrait.png"
-            alt="Illustrated portrait of Siddartho"
+            alt="Portrait of Siddartho Sarker Bipro"
             fill
+            priority
             className="about__photo-img"
             sizes="260px"
             onError={() => setFailed(true)}
@@ -363,24 +364,24 @@ export default function About() {
 
           <motion.div className="about__right" variants={fadeUp}>
             <h3 className="about__heading">
-              Software Engineer &amp; AI Researcher from Bangladesh 🇧🇩
+              Software Engineer from Dhaka, Bangladesh
             </h3>
 
             <div className="about__copy">
               <p>
-                I&apos;m a software engineer and AI research engineer based in
-                Bangladesh, building systems that sit at the intersection of
-                intelligence and engineering.
+                I&apos;m a software engineer at Ogro Projukti and a final-year CSE
+                student at UIU. Most of my work is on the Latium desktop app:
+                building features, integrating AI coding agents, and shipping its
+                Windows releases.
               </p>
               <p>
-                My work spans embedded robotics, full-stack web platforms, and
-                LLM-based research tooling. I care deeply about systems that are
-                fast, readable, and actually useful.
+                Outside that, I build full-stack web apps with Next.js and Django,
+                and small tools that save real time, like a LaTeX class for
+                official Bangladeshi letters and a crawler for IEEE templates.
               </p>
               <p>
-                When I&apos;m not coding I&apos;m running experiments, reading
-                papers, or working on side projects that probably involve a
-                microcontroller.
+                Off the clock, I ride my motorbike and automate small parts of my
+                life with n8n.
               </p>
             </div>
 
