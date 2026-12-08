@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { subscribeScroll } from "@/lib/scrollStore";
 
@@ -20,6 +21,8 @@ export default function Navbar() {
   const [activeHref, setActiveHref] = useState<string>("#home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = useMemo(() => NAV_LINKS, []);
+  // Section links only describe the landing page; elsewhere none is active.
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     // Active-section detection is now driven by the shared scroll store
@@ -239,7 +242,9 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               className="navbar__link"
-              data-active={activeHref === item.href ? "true" : "false"}
+              data-active={
+                isHome && activeHref === item.href ? "true" : "false"
+              }
               onClick={() => setMobileOpen(false)}
             >
               {item.label}
