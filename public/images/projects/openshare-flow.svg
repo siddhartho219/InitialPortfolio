@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="560" viewBox="0 0 360 560" role="img" aria-labelledby="t">
+  <title id="t">OpenShare flow: Sender → mDNS announcement → Receiver → Manifest → Range download → Hash check → Retry or Save</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#00e5ff"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 16px; font-weight: 600; fill: #f1f5f9; text-anchor: middle; dominant-baseline: central; }
+    .node { fill: #10131f; stroke: rgba(255,255,255,0.22); stroke-width: 1.5; }
+    .signal { fill: none; stroke: #a78bfa; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .signal-text { fill: #a78bfa; }
+    .save { fill: #00e5ff; stroke: #00e5ff; }
+    .save-text { fill: #060610; }
+    .retry { fill: #10131f; stroke: #00e5ff; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .edge { stroke: #00e5ff; stroke-width: 2; fill: none; }
+    .loop { stroke: #00e5ff; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; opacity: 0.8; }
+  </style>
+
+  <!-- 1 Sender -->
+  <rect class="node" x="70" y="8" width="220" height="46" rx="10"/>
+  <text x="180" y="31">Sender</text>
+  <line class="edge" x1="180" y1="54" x2="180" y2="84" marker-end="url(#arrow)"/>
+
+  <!-- 2 mDNS announcement (a broadcast, not a component) -->
+  <rect class="signal" x="70" y="88" width="220" height="46" rx="23"/>
+  <text class="signal-text" x="180" y="111">mDNS announcement</text>
+  <line class="edge" x1="180" y1="134" x2="180" y2="164" marker-end="url(#arrow)"/>
+
+  <!-- 3 Receiver -->
+  <rect class="node" x="70" y="168" width="220" height="46" rx="10"/>
+  <text x="180" y="191">Receiver</text>
+  <line class="edge" x1="180" y1="214" x2="180" y2="244" marker-end="url(#arrow)"/>
+
+  <!-- 4 Manifest -->
+  <rect class="node" x="70" y="248" width="220" height="46" rx="10"/>
+  <text x="180" y="271">Manifest</text>
+  <line class="edge" x1="180" y1="294" x2="180" y2="324" marker-end="url(#arrow)"/>
+
+  <!-- 5 Range download -->
+  <rect class="node" x="70" y="328" width="220" height="46" rx="10"/>
+  <text x="180" y="351">Range download</text>
+  <line class="edge" x1="180" y1="374" x2="180" y2="404" marker-end="url(#arrow)"/>
+
+  <!-- 6 Hash check -->
+  <rect class="node" x="70" y="408" width="220" height="46" rx="10"/>
+  <text x="180" y="431">Hash check</text>
+
+  <!-- 7 Retry or Save -->
+  <path class="edge" d="M150 454 L150 474 L90 474 L90 500" marker-end="url(#arrow)"/>
+  <path class="edge" d="M210 454 L210 474 L270 474 L270 500" marker-end="url(#arrow)"/>
+
+  <rect class="retry" x="20" y="504" width="140" height="46" rx="10"/>
+  <text x="90" y="527">Retry</text>
+  <rect class="node save" x="200" y="504" width="140" height="46" rx="10"/>
+  <text class="save-text" x="270" y="527">Save</text>
+
+  <!-- retry loops back to the download -->
+  <path class="loop" d="M20 527 L8 527 L8 351 L68 351" marker-end="url(#arrow)"/>
+  <text x="180" y="527" style="font-size:13px;font-weight:400;fill:#7f8ea3">or</text>
+</svg>

@@ -2,6 +2,39 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "latium",
+    title: "Latium IDE",
+    description:
+      "A local-first LaTeX desktop editor with built-in AI coding agents.",
+    outcome:
+      "A local-first LaTeX desktop editor with built-in AI coding agents.",
+    // Required by the type; the case-study page shows problem/built/howItWorks
+    // instead, so this repeats the description rather than adding new text.
+    longDescription:
+      "A local-first LaTeX desktop editor with built-in AI coding agents.",
+    tech: ["LaTeX", "Git", "Agent Client Protocol", "Ollama"],
+    // Placeholder art, not a screenshot of the app.
+    image: "/images/projects/latium.svg",
+    featured: true,
+    demo: "https://latium.cloud/",
+    status: "Live · v0.1.0 on Windows",
+    category: "Tools",
+    role: "Software Engineer (L1), responsible for the desktop app",
+    timeline: "2026 – present",
+    problem:
+      "Researchers and students who write LaTeX usually depend on cloud editors: they need the internet to compile, and their drafts live on someone else's server.",
+    built: [
+      "Coding-agent integration over the Agent Client Protocol: Claude Agent, Codex and OpenCode built in, plus a custom-command option.",
+      "A review step for the agent's file edits, with snapshot undo, and a permission policy for the agent's own requests.",
+      "The v0.1.0 Windows release: built from a pinned commit with checksums, and tested on two clean machines before publishing.",
+    ],
+    howItWorks:
+      "Latium compiles offline, keeps Git history without the command line, lets people on the same network co-edit, and connects to AI assistants, including local models through Ollama, and to coding agents.",
+    results: [
+      "v0.1.0 published on GitHub with the installer and checksums (Dec 2026).",
+    ],
+  },
+  {
     slug: "portfolio-cms",
     title: "Portfolio CMS",
     description:
@@ -10,7 +43,7 @@ export const projects: Project[] = [
       "Editing portfolio content used to mean redeploying code for every text change. Built an auth-gated /dashboard with a single, reusable CollectionManager component driven by a field-schema config — the same component powers CRUD for Skills, Projects, and Experience by just changing which fields it's given, rather than writing three separate forms. Firestore handles storage, so content updates ship instantly without touching the codebase. Also includes a lightweight analytics view and an inbox for messages submitted through the site's contact form.",
     tech: ["Next.js", "Firebase Auth", "Firestore", "TypeScript"],
     image: "/images/projects/portfolio-cms.svg",
-    featured: true,
+    featured: false,
     github: "https://github.com/siddhartho219/InitialPortfolio/tree/main/src/app/dashboard",
     status: "Live · Private",
     category: "Full-Stack",
@@ -61,16 +94,32 @@ export const projects: Project[] = [
     slug: "openshare",
     title: "OpenShare",
     description:
-      "Sharing files between nearby devices usually means routing through the cloud. Built a Flutter app using mDNS for automatic peer discovery (QR fallback), HTTP range requests so interrupted transfers resume instead of restarting, and SHA-256 verification with automatic retry on corrupted chunks.",
+      "Phone-to-phone file transfer over local Wi-Fi, with no internet, accounts or ads.",
+    outcome:
+      "Phone-to-phone file transfer over local Wi-Fi, with no internet, accounts or ads.",
     impact: "→ direct device-to-device, resumable transfers",
     longDescription:
       "A Flutter app for transferring files between nearby devices over local Wi-Fi. Uses mDNS for automatic peer discovery with a QR-code fallback, HTTP range requests so interrupted transfers resume instead of restarting, and SHA-256 verification with automatic retry on corrupted chunks.",
-    tech: ["Flutter", "Dart", "Networking"],
+    tech: ["Flutter", "Dart", "shelf", "mDNS", "dio", "QR codes", "SHA-256"],
     image: "/images/projects/openshare.svg",
     featured: false,
     github: "https://github.com/siddhartho219/OpenShare",
-    status: "v1",
+    status: "In development · V1",
     category: "Mobile",
+    role: "Solo",
+    timeline: "Jun 2026 – present",
+    problem:
+      "Most free file-sharing apps are full of ads and features nobody asked for. OpenShare does one thing: open it, pick a file, from a single photo to a full movie, and send it to a phone on the same Wi-Fi.",
+    built: [
+      "The sender picks files, starts a local HTTP server and announces itself on the network (mDNS).",
+      "The receiver finds senders automatically, or scans a QR code with the address and a session token.",
+      "Downloads resume after a dropped connection (HTTP range requests).",
+      "Every file is checked against a SHA-256 manifest and retried automatically if it does not match.",
+      "Devices get Pokémon-style names so people can tell them apart.",
+    ],
+    howItWorks:
+      "The sender announces itself on the local network; the receiver fetches a manifest of files and hashes, downloads each file with resumable range requests, checks its hash, and retries or saves it.",
+    diagram: "/images/projects/openshare-flow.svg",
   },
   {
     slug: "assistive-touch",

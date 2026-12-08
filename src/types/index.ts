@@ -18,6 +18,24 @@ export interface Project {
    * visually distinct (dimmed, "In Progress" pill, no external links).
    */
   stage?: "shipped" | "upcoming";
+
+  // Case-study fields for /projects/[slug]. All optional: a section whose
+  // field is empty is not rendered.
+  /** One-line result, shown under the title and used as the meta description. */
+  outcome?: string;
+  role?: string;
+  timeline?: string;
+  team?: string;
+  problem?: string;
+  built?: string[];
+  howItWorks?: string;
+  /** Path under /public to a diagram shown with "How it works". */
+  diagram?: string;
+  challenge?: { title: string; body: string };
+  results?: string[];
+  next?: string[];
+  gallery?: { src: string; alt: string; caption: string }[];
+  order?: number;
 }
 
 export interface Skill {

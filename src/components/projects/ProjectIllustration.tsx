@@ -55,6 +55,17 @@ export default function ProjectIllustration({ slug }: { slug: string }) {
           <div style={iconWrap("82%", "28%")}><RefreshCw size={16} color={ACCENT} strokeWidth={1.5} /></div>
         </div>
       );
+    case "latium":
+      return (
+        <div style={{ position: "relative", width: "100%", height: "100%" }}>
+          <svg viewBox="0 0 100 100" style={lineStyle} preserveAspectRatio="none">
+            <path d="M 36 52 L 64 52" stroke={ACCENT} strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
+          </svg>
+          <div style={iconWrap("30%", "52%")}><FileText size={36} color={MUTED} strokeWidth={1.5} /></div>
+          <div style={iconWrap("70%", "52%")}><Bot size={34} color={ACCENT} strokeWidth={1.5} /></div>
+          <div style={iconWrap("50%", "26%")}><Laptop size={20} color={ACCENT} strokeWidth={1.5} /></div>
+        </div>
+      );
     case "openshare":
       return (
         <div style={{ position: "relative", width: "100%", height: "100%" }}>

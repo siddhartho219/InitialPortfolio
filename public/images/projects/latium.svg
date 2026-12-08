@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1058" height="748" viewBox="0 0 1058 748" role="img" aria-label="Abstract placeholder illustration for Latium IDE">
+  <!-- PLACEHOLDER art for Latium IDE: abstract shapes only, no text, logos or UI. -->
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2230"/>
+      <stop offset="1" stop-color="#0d0f1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft glow behind the stack -->
+  <ellipse cx="470" cy="380" rx="360" ry="300" fill="url(#glow)"/>
+
+  <!-- stacked sheets -->
+  <rect x="330" y="150" width="330" height="440" rx="18" fill="#0d0f1a" stroke="#334155" stroke-width="2" transform="rotate(-8 495 370)"/>
+  <rect x="345" y="140" width="330" height="440" rx="18" fill="url(#sheet)" stroke="#334155" stroke-width="2" transform="rotate(-3 510 360)"/>
+  <rect x="365" y="130" width="330" height="440" rx="18" fill="url(#sheet)" stroke="#3f5b7a" stroke-width="2"/>
+
+  <!-- abstract typeset bars -->
+  <g fill="#334155">
+    <rect x="405" y="180" width="170" height="14" rx="7" fill="#00e5ff" opacity="0.85"/>
+    <rect x="405" y="225" width="250" height="8" rx="4"/>
+    <rect x="405" y="247" width="232" height="8" rx="4"/>
+    <rect x="405" y="269" width="246" height="8" rx="4"/>
+    <rect x="405" y="291" width="150" height="8" rx="4"/>
+    <rect x="455" y="330" width="150" height="10" rx="5" fill="#7c3aed" opacity="0.8"/>
+    <rect x="405" y="370" width="250" height="8" rx="4"/>
+    <rect x="405" y="392" width="220" height="8" rx="4"/>
+    <rect x="405" y="414" width="240" height="8" rx="4"/>
+    <rect x="405" y="436" width="120" height="8" rx="4"/>
+    <rect x="405" y="476" width="250" height="8" rx="4"/>
+    <rect x="405" y="498" width="190" height="8" rx="4"/>
+  </g>
+
+  <!-- agent orbit -->
+  <ellipse cx="530" cy="350" rx="300" ry="96" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 10" opacity="0.6" transform="rotate(-18 530 350)"/>
+  <circle cx="262" cy="420" r="16" fill="#7c3aed"/>
+  <circle cx="262" cy="420" r="30" fill="none" stroke="#7c3aed" stroke-width="2" opacity="0.4"/>
+  <circle cx="808" cy="262" r="12" fill="#00e5ff"/>
+  <circle cx="808" cy="262" r="24" fill="none" stroke="#00e5ff" stroke-width="2" opacity="0.35"/>
+
+  <!-- local network nodes -->
+  <g stroke="#3f5b7a" stroke-width="2" fill="none">
+    <path d="M808 262 L900 200 L960 290 L880 360 Z" stroke-dasharray="4 8"/>
+    <path d="M262 420 L150 500 L210 600" stroke-dasharray="4 8"/>
+  </g>
+  <g fill="#1c2230" stroke="#00e5ff" stroke-width="2">
+    <circle cx="900" cy="200" r="9"/>
+    <circle cx="960" cy="290" r="9"/>
+    <circle cx="880" cy="360" r="9"/>
+    <circle cx="150" cy="500" r="9"/>
+    <circle cx="210" cy="600" r="9"/>
+  </g>
+
+  <!-- scattered stars -->
+  <g fill="#f1f5f9" opacity="0.5">
+    <circle cx="120" cy="120" r="2"/>
+    <circle cx="210" cy="230" r="1.5"/>
+    <circle cx="960" cy="120" r="2"/>
+    <circle cx="1000" cy="520" r="1.5"/>
+    <circle cx="760" cy="640" r="2"/>
+    <circle cx="90" cy="660" r="1.5"/>
+  </g>
+</svg>
