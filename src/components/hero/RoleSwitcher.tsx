@@ -17,7 +17,11 @@ const DELETE_MS = 40;
 
 export default function RoleSwitcher() {
   const shouldReduceMotion = useReducedMotion();
-  const [text, setText] = useState(shouldReduceMotion ? ROLES[0] : "");
+  // Always start empty: the server can't know the motion preference
+  // (useReducedMotion is null there), so seeding from it made the reduced-motion
+  // client render different text than the server HTML (React #418). The effect
+  // below fills in the static role for reduced-motion users after hydration.
+  const [text, setText] = useState("");
 
   useEffect(() => {
     if (shouldReduceMotion) {

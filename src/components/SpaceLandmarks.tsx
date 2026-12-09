@@ -580,6 +580,9 @@ export default function SpaceLandmarks() {
     // the pilot convention.
     if (reduceMotion) return;
 
+    // Same object for the component's lifetime (useRef); captured so the
+    // cleanup resets exactly the object the fog tween below animated.
+    const fog = fogDensity.current;
     const triggers: ScrollTrigger[] = [];
 
     const setup = (id: string, refObj: FormOpacity) => {
@@ -622,7 +625,7 @@ export default function SpaceLandmarks() {
     // source. The value (0..1) is consumed in useFrame above.
     const fogEl = document.getElementById("about");
     if (fogEl) {
-      const fogTween = gsap.to(fogDensity.current, {
+      const fogTween = gsap.to(fog, {
         keyframes: [
           { value: 0, duration: 0.15 },
           { value: 1, duration: 0.1 }, // fast ramp in
@@ -647,7 +650,7 @@ export default function SpaceLandmarks() {
 
     return () => {
       triggers.forEach((t) => t.kill());
-      fogDensity.current.value = 0; // density returns to baseline with the tween killed
+      fog.value = 0; // density returns to baseline with the tween killed
     };
   }, [reduceMotion, pathname]);
 

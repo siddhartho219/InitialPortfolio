@@ -3,8 +3,6 @@
 import type { ReactNode } from "react";
 
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
-
 import RoleSwitcher from "@/components/hero/RoleSwitcher";
 import { LINKEDIN } from "@/data/contact";
 
@@ -51,8 +49,6 @@ function HeroButton({
 }
 
 export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <>
       <style>{`
@@ -124,10 +120,15 @@ export default function Hero() {
           opacity: 0;
           animation: hero-fade-up 0.75s ease forwards;
         }
-        .hero-fade--reduced {
-          opacity: 1;
-          transform: none;
-          animation: none;
+        /* Reduced motion is decided in CSS, not by a JS class, so the server
+           and client markup are identical (no hydration mismatch) and the
+           reduced version applies from the first paint. */
+        @media (prefers-reduced-motion: reduce) {
+          .hero-fade {
+            opacity: 1;
+            transform: none;
+            animation: none;
+          }
         }
         .hero__tag {
           font-family: var(--fm);
@@ -211,8 +212,10 @@ export default function Hero() {
           white-space: nowrap;
           animation: hero-ticker 28s linear infinite;
         }
-        .hero__ticker-track--paused {
-          animation: none;
+        @media (prefers-reduced-motion: reduce) {
+          .hero__ticker-track {
+            animation: none;
+          }
         }
         .hero__ticker-item {
           padding-right: 2rem;
@@ -288,14 +291,14 @@ export default function Hero() {
       <section id="home" className="hero">
         <div className="hero__inner">
           <p
-            className={`hero__tag hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__tag hero-fade"
             style={{ animationDelay: "0.3s" }}
           >
             {"//"} SOFTWARE ENGINEER · DHAKA, BANGLADESH
           </p>
 
           <h1
-            className={`hero__name hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__name hero-fade"
             style={{ animationDelay: "0.5s" }}
           >
             Siddartho
@@ -303,14 +306,14 @@ export default function Hero() {
           </h1>
 
           <div
-            className={`hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero-fade"
             style={{ animationDelay: "0.7s" }}
           >
             <RoleSwitcher />
           </div>
 
           <div
-            className={`hero__status hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__status hero-fade"
             style={{ animationDelay: "1s" }}
           >
             <span className="hero__status-dot" aria-hidden="true" />
@@ -318,7 +321,7 @@ export default function Hero() {
           </div>
 
           <p
-            className={`hero__bio hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__bio hero-fade"
             style={{ animationDelay: "0.9s" }}
           >
             I&apos;m a software engineer who builds desktop apps, full-stack web
@@ -328,11 +331,11 @@ export default function Hero() {
           </p>
 
           <div
-            className={`hero__ticker hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__ticker hero-fade"
             style={{ animationDelay: "1.1s" }}
           >
             <div
-              className={`hero__ticker-track${shouldReduceMotion ? " hero__ticker-track--paused" : ""}`}
+              className="hero__ticker-track"
             >
               <span className="hero__ticker-item">{TICKER_TEXT}</span>
               <span className="hero__ticker-item" aria-hidden="true">
@@ -342,7 +345,7 @@ export default function Hero() {
           </div>
 
           <div
-            className={`hero__buttons hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+            className="hero__buttons hero-fade"
             style={{ animationDelay: "1.2s" }}
           >
             <HeroButton href="#projects" variant="primary">
@@ -356,7 +359,7 @@ export default function Hero() {
         </div>
 
         <div
-          className={`hero__scroll hero-fade${shouldReduceMotion ? " hero-fade--reduced" : ""}`}
+          className="hero__scroll hero-fade"
           style={{ animationDelay: "1.4s" }}
           aria-hidden="true"
         >

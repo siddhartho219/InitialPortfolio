@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -126,9 +124,10 @@ html.lenis body {
 }
 
 :root {
-  --fd: "Syne", sans-serif;
-  --fm: "JetBrains Mono", monospace;
-  --fb: "Inter", sans-serif;
+  /* Self-hosted via next/font (layout.tsx) — the variables are set on <html>. */
+  --fd: var(--font-syne), sans-serif;
+  --fm: var(--font-jetbrains-mono), monospace;
+  --fb: var(--font-inter), sans-serif;
   --bg: #060610;
   --surface: rgba(255, 255, 255, 0.055);
   --surface-h: rgba(255, 255, 255, 0.09);

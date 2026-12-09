@@ -1,34 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+// The splash is server-rendered so it covers the page from the very first
+// paint (it used to be a client-only dynamic import, so the page flashed until
+// its chunk loaded). Its whole timeline is CSS, starting when the HTML is
+// first painted — same look and timing as before:
+//   0 → 1.4s   "SB." scales/fades in and out (spIn)
+//   1.8 → 2.6s overlay fades out (splash-out), ending visibility: hidden
+// Reduced motion: hidden by a media query from the first paint (no JS needed,
+// so there is no flash of a blank overlay), then unmounted after hydration.
 export default function SplashScreen() {
-  // Reduced motion: skip the splash from the first paint — its text animation
-  // ends at opacity 0 (fill forwards), so it would otherwise flash a blank
-  // black overlay over the page.
-  const [visible, setVisible] = useState(
-    () =>
-      typeof window === "undefined" ||
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [out, setOut] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Reduced motion: skip the splash entirely — its text animation ends
-    // at opacity 0 (fill forwards), so under the global animation kill-switch
-    // it would show a blank black screen while the overlay still blocks the
-    // page for its full duration.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(false);
       return;
     }
 
-    const fadeTimer = window.setTimeout(() => setOut(true), 1800);
-    const unmountTimer = window.setTimeout(() => setVisible(false), 2600);
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled) setVisible(false);
+    };
+
+    // Unmount once the CSS fade-out has finished. `finished` also resolves
+    // when the animation already ended before hydration (slow JS).
+    const fadeOut = ref.current
+      ?.getAnimations?.()
+      .find(
+        (animation) =>
+          animation instanceof CSSAnimation &&
+          animation.animationName === "splash-out",
+      );
+    let fallback = 0;
+    if (fadeOut) {
+      fadeOut.finished.then(done, done);
+    } else {
+      fallback = window.setTimeout(done, 2600);
+    }
 
     return () => {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(unmountTimer);
+      cancelled = true;
+      window.clearTimeout(fallback);
     };
   }, []);
 
@@ -54,6 +69,15 @@ export default function SplashScreen() {
             transform: scale(1.08);
           }
         }
+        @keyframes splash-out {
+          from {
+            opacity: 1;
+          }
+          to {
+            opacity: 0;
+            visibility: hidden;
+          }
+        }
         .splash-screen {
           position: fixed;
           inset: 0;
@@ -62,10 +86,7 @@ export default function SplashScreen() {
           align-items: center;
           justify-content: center;
           background: #000;
-          transition: opacity 0.8s ease;
-        }
-        .splash-screen.out {
-          opacity: 0;
+          animation: splash-out 0.8s ease 1.8s forwards;
         }
         .splash-screen__text {
           font-family: var(--fd);
@@ -74,8 +95,13 @@ export default function SplashScreen() {
           color: var(--accent);
           animation: spIn 1.4s ease forwards;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .splash-screen {
+            display: none;
+          }
+        }
       `}</style>
-      <div className={`splash-screen${out ? " out" : ""}`} aria-hidden="true">
+      <div ref={ref} className="splash-screen" aria-hidden="true">
         <span className="splash-screen__text">SB.</span>
       </div>
     </>

@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 
 import PortfolioEffects from "@/components/layout/PortfolioEffects";
+// Server-rendered (not a dynamic ssr:false import) so the splash covers the
+// page from the first paint instead of after its chunk loads.
+import SplashScreen from "@/components/SplashScreen";
 
-const SplashScreen = dynamic(() => import("@/components/SplashScreen"), {
-  ssr: false,
-});
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), {
   ssr: false,
 });

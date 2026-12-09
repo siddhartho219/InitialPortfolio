@@ -277,6 +277,12 @@ function SceneContent({ pathname }: { pathname: string }) {
 export default function BackgroundScene() {
   const pathname = usePathname();
   const [active, setActive] = useState(true);
+  // Touch devices (coarse pointer): cap the render resolution at 1.5x — the
+  // starfield is soft enough that 2x+ only costs fill-rate on phones. Mounted
+  // client-only (ssr: false), so window is available in the initializer.
+  const [dpr] = useState<[number, number]>(() =>
+    window.matchMedia("(pointer: coarse)").matches ? [1, 1.5] : [1, 2],
+  );
 
   useEffect(() => {
     const onVisibilityChange = () => {
@@ -290,7 +296,7 @@ export default function BackgroundScene() {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
-      dpr={[1, 2]}
+      dpr={dpr}
       gl={{
         antialias: true,
         alpha: true,
